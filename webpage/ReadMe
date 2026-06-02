@@ -1,0 +1,57 @@
+# LinkedOut Frontend
+
+Frontend prototype for the LinkedOut job platform.
+
+## Tech Stack
+
+- HTML5
+- CSS3
+- JavaScript
+- Theme system (Light/Dark)
+- Frontend only
+
+## Features Completed
+
+- Login page
+- Dashboard page
+- Job details pages
+- Light/Dark mode
+- Job routing
+- Apply popup modal
+- Save job interactions
+- Copy job link
+- Responsive desktop layout
+- Reusable frontend components
+
+## Project Structure
+
+```text
+webpage/
+│
+├── css/
+│   ├── style.css
+│   ├── themes.css
+│   └── modal.css
+│
+├── js/
+│   ├── login.js
+│   ├── dashboard.js
+│   ├── modal.js
+│   └── theme.js
+│
+├── login.html
+├── dashboard.html
+├── job-details.html
+├── job2.html
+├── job3.html
+└── README.md
+```
+
+## Frontend Notes
+
+- All important interactive elements include ID tags for backend integration.
+- Mock frontend interactions are implemented using JavaScript.
+- Frontend prepared for future backend integration.
+
+## Team Notes
+

@@ -1,0 +1,84 @@
+
+
+ .modal-overlay {
+   position: fixed;
+   inset: 0;
+   background: rgba(0, 0, 0, 0.55);
+   display: none;
+   align-items: center;
+   justify-content: center;
+   z-index: 999;
+   backdrop-filter: blur(6px);
+ }
+
+ .modal-overlay.active {
+   display: flex;
+ }
+
+ .modal-box {
+   width: 480px;
+   background: var(--card-bg);
+   color: var(--text-main);
+   border: 1px solid var(--border);
+   border-radius: 20px;
+   padding: 28px;
+   position: relative;
+   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+ }
+
+ .modal-close-btn {
+   position: absolute;
+   top: 14px;
+   right: 16px;
+   border: none;
+   background: transparent;
+   color: var(--text-main);
+   font-size: 28px;
+   cursor: pointer;
+ }
+
+ .modal-close-btn:hover {
+   opacity: 0.8;
+ }
+
+ .modal-box h2 {
+   font-size: 28px;
+   margin-bottom: 8px;
+ }
+
+ .modal-subtitle {
+   color: var(--text-muted);
+   margin-bottom: 22px;
+   line-height: 1.5;
+ }
+
+ #applyForm {
+   display: flex;
+   flex-direction: column;
+   gap: 14px;
+ }
+
+ #applyForm input,
+ #applyForm textarea {
+   width: 100%;
+   padding: 13px 14px;
+   border-radius: 10px;
+   border: 1px solid var(--border);
+   background: var(--input-bg);
+   color: var(--text-main);
+   font-size: 15px;
+ }
+
+ #applyForm input:focus,
+ #applyForm textarea:focus {
+   border-color: var(--primary);
+ }
+
+ #coverLetterInput {
+   min-height: 120px;
+   resize: vertical;
+ }
+
+ #submitApplicationBtn {
+   margin-top: 8px;
+ }

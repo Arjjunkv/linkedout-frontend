@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedOut Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Inter, Arial, sans-serif;
+    }
+
+    :root{
+      --primary:#16452a;
+      --page-bg:#f3f4f6;
+      --card-bg:#ffffff;
+      --header-bg:#ffffff;
+      --text-main:#0a0a0a;
+      --text-muted:#4a5565;
+      --text-soft:#6a7282;
+      --border:#e5e7eb;
+      --input-bg:#f3f4f6;
+      --tag-bg:#f0fdf4;
+      --tag-text:#259955;
+    }
+
+    body.dark{
+      --page-bg:#0f1215;
+      --card-bg:#15191d;
+      --header-bg:#272727;
+      --text-main:#ffffff;
+      --text-muted:#d1d5db;
+      --text-soft:#9ca3af;
+      --border:#2a3036;
+      --input-bg:#0f1215;
+      --tag-bg:#0f1215;
+      --tag-text:#259955;
+    }
+
+    body{
+      min-width:1200px;
+      background:var(--page-bg);
+      color:var(--text-main);
+    }
+
+    button,input{font:inherit;}
+    button{cursor:pointer;}
+
+    .app-header{
+      height:64px;
+      background:var(--header-bg);
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .header-inner{
+      width:1280px;
+      padding:0 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .brand-search{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:800;
+      color:var(--primary);
+      text-decoration:none;
+    }
+
+    .top-search-form{
+      width:300px;
+      height:42px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:0 14px;
+      border-radius:10px;
+      background:var(--input-bg);
+      border:1px solid transparent;
+    }
+
+    .top-search-form:focus-within{border-color:var(--primary);}
+
+    .top-search-form input{
+      width:100%;
+      border:0;
+      outline:0;
+      background:transparent;
+      color:var(--text-main);
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .nav-btn,.theme-toggle-btn{
+      min-width:44px;
+      height:44px;
+      border:0;
+      border-radius:10px;
+      background:transparent;
+      color:var(--text-muted);
+      font-size:18px;
+    }
+
+    .nav-btn.active,.nav-btn:hover,.theme-toggle-btn:hover{
+      background:rgba(22,69,42,.09);
+      color:var(--primary);
+    }
+
+    .notification-btn{position:relative;}
+
+    .notification-badge{
+      position:absolute;
+      top:2px;
+      right:2px;
+      width:17px;
+      height:17px;
+      border-radius:50%;
+      background:#ae2806;
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:11px;
+    }
+
+    .page-shell{
+      width:1280px;
+      margin:0 auto;
+      padding:24px 16px 50px;
+      display:grid;
+      grid-template-columns:256px 1fr 320px;
+      gap:24px;
+      align-items:start;
+    }
+
+    .sidebar,.feed,.right-panel{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .card{
+      background:var(--card-bg);
+      border:1px solid var(--border);
+      border-radius:12px;
+    }
+
+    .filter-card,.recent-card,.profile-card,.stats-card,.tips-card{
+      padding:18px;
+    }
+
+    .card-heading{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:16px;
+      font-size:18px;
+      font-weight:700;
+    }
+
+    .filter-section{
+      border-bottom:1px solid var(--border);
+      padding-bottom:16px;
+      margin-bottom:16px;
+    }
+
+    .filter-section:last-of-type{border-bottom:0;}
+
+    .filter-section h3{
+      font-size:14px;
+      margin-bottom:12px;
+    }
+
+    .filter-option{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:6px 8px;
+      border-radius:6px;
+      color:var(--text-muted);
+      font-size:14px;
+    }
+
+    .filter-option:hover{background:var(--input-bg);}
+
+    .filter-left{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .filter-option input{accent-color:var(--primary);}
+    .filter-count{font-size:12px;color:var(--text-soft);}
+
+    .secondary-btn,.primary-btn{
+      min-height:42px;
+      padding:10px 18px;
+      border-radius:8px;
+      font-weight:700;
+    }
+
+    .secondary-btn{
+      border:1px solid var(--border);
+      background:transparent;
+      color:var(--text-main);
+    }
+
+    .primary-btn{
+      border:1px solid var(--primary);
+      background:var(--primary);
+      color:white;
+    }
+
+    .clear-btn{width:100%;color:var(--primary);border-color:var(--primary);}
+
+    .recent-card h3,.stats-card h3,.tips-card h3{font-size:16px;margin-bottom:12px;}
+
+    .recent-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+
+    .recent-list button{
+      width:100%;
+      border:0;
+      background:transparent;
+      color:var(--text-muted);
+      text-align:left;
+      padding:7px 8px;
+      border-radius:7px;
+    }
+
+    .recent-list button:hover{background:var(--input-bg);}
+
+    .feed-header{
+      padding:18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .feed-header h1{font-size:22px;}
+    .job-count{color:var(--text-muted);font-size:14px;}
+
+    .job-list{display:flex;flex-direction:column;gap:16px;}
+
+    .job-card{
+      padding:22px;
+      display:grid;
+      grid-template-columns:64px 1fr;
+      gap:16px;
+    }
+
+    .company-icon{
+      width:64px;
+      height:64px;
+      border-radius:12px;
+      background:var(--input-bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:30px;
+      color:var(--primary);
+    }
+
+    .job-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      margin-bottom:8px;
+    }
+
+    .job-title{font-size:19px;font-weight:800;margin-bottom:4px;}
+    .company-name{font-size:15px;color:var(--text-muted);font-weight:600;}
+
+    .save-btn{
+      width:36px;
+      height:36px;
+      border:0;
+      border-radius:8px;
+      background:transparent;
+      color:var(--text-soft);
+      font-size:22px;
+    }
+
+    .save-btn.saved,.save-btn:hover{color:var(--primary);background:rgba(22,69,42,.09);}
+
+    .job-meta{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      color:var(--text-muted);
+      font-size:14px;
+      margin-bottom:12px;
+    }
+
+    .job-description{
+      color:var(--text-muted);
+      line-height:1.55;
+      margin-bottom:12px;
+    }
+
+    .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+
+    .tag{
+      padding:5px 12px;
+      border-radius:999px;
+      background:var(--tag-bg);
+      color:var(--tag-text);
+      font-size:12px;
+    }
+
+    .job-actions{display:flex;gap:10px;}
+
+    .profile-card{text-align:center;}
+
+    .profile-avatar{
+      width:76px;
+      height:76px;
+      border-radius:50%;
+      background:var(--primary);
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:25px;
+      font-weight:800;
+      margin:0 auto 12px;
+    }
+
+    .profile-card h3{font-size:18px;margin-bottom:4px;}
+    .profile-card p{color:var(--text-muted);font-size:14px;}
+
+    .stat-row{
+      display:flex;
+      justify-content:space-between;
+      padding:10px 0;
+      color:var(--text-muted);
+      border-bottom:1px solid var(--border);
+      font-size:14px;
+    }
+
+    .stat-row:last-child{border-bottom:0;}
+    .stat-row strong{color:var(--primary);}
+
+    .tips-card p{color:var(--text-muted);line-height:1.5;font-size:14px;}
+  </style>
+</head>
+<body class="light">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-search">
+        <a id="logoLink" class="logo" href="dashboard.html">LinkedOut</a>
+        <form id="topSearchForm" class="top-search-form">
+          <span>⌕</span>
+          <input id="jobSearchInput" type="search" placeholder="Search jobs...">
+        </form>
+      </div>
+
+      <nav class="nav-right" aria-label="Dashboard navigation">
+        <button id="homeNavBtn" class="nav-btn active" type="button" aria-label="Home">⌂</button>
+        <button id="jobsNavBtn" class="nav-btn" type="button" aria-label="Jobs">💼</button>
+        <button id="networkNavBtn" class="nav-btn" type="button" aria-label="Network">👥</button>
+        <button id="messagesNavBtn" class="nav-btn" type="button" aria-label="Messages">○</button>
+        <button id="notificationsNavBtn" class="nav-btn notification-btn" type="button" aria-label="Notifications">🔔<span id="notificationCountBadge" class="notification-badge">5</span></button>
+        <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Switch theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <aside class="sidebar">
+      <section class="card filter-card">
+        <div class="card-heading">☰ <span>Filters</span></div>
+
+        <div class="filter-section">
+          <h3>Job Type</h3>
+          <label class="filter-option"><span class="filter-left"><input id="filterFullTime" type="checkbox" value="Full-time"> Full-time</span><span class="filter-count">834</span></label>
+          <label class="filter-option"><span class="filter-left"><input id="filterPartTime" type="checkbox" value="Part-time"> Part-time</span><span class="filter-count">156</span></label>
+          <label class="filter-option"><span class="filter-left"><input id="filterContract" type="checkbox" value="Contract"> Contract</span><span class="filter-count">243</span></label>
+          <label class="filter-option"><span class="filter-left"><input id="filterInternship" type="checkbox" value="Internship"> Internship</span><span class="filter-count">89</span></label>
+        </div>
+
+        <div class="filter-section">
+          <h3>Experience Level</h3>
+          <label class="filter-option"><span class="filter-left"><input id="filterEntry" type="checkbox" value="Entry Level"> Entry Level</span><span class="filter-count">312</span></label>
+          <label class="filter-option"><span class="filter-left"><input id="filterMid" type="checkbox" value="Mid Level"> Mid Level</span><span class="filter-count">567</span></label>
+          <label class="filter-option"><span class="filter-left"><input id="filterSenior" type="checkbox" value="Senior Level"> Senior Level</span><span class="filter-count">298</span></label>
+        </div>
+
+        <div class="filter-section">
+          <h3>Work Mode</h3>
+          <label class="filter-option"><span class="filter-left"><input id="filterRemote" type="checkbox" value="Remote"> Remote</span><span class="filter-count">678</span></label>
+          <label class="filter-option"><span class="filter-left"><input id="filterHybrid" type="checkbox" value="Hybrid"> Hybrid</span><span class="filter-count">389</span></label>
+          <label class="filter-option"><span class="filter-left"><input id="filterOnSite" type="checkbox" value="On-site"> On-site</span><span class="filter-count">180</span></label>
+        </div>
+
+        <button id="clearFiltersBtn" class="secondary-btn clear-btn" type="button">Clear Filters</button>
+      </section>
+
+      <section class="card recent-card">
+        <h3>Recent Searches</h3>
+        <ul class="recent-list">
+          <li><button id="recentProductDesignerBtn" type="button">💼 Product Designer</button></li>
+          <li><button id="recentSydneyBtn" type="button">📍 Sydney</button></li>
+          <li><button id="recentSalaryBtn" type="button">💵 $120k+</button></li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="feed">
+      <div class="card feed-header">
+        <h1>Recommended Jobs</h1>
+        <p id="jobCountText" class="job-count">1,247 jobs found</p>
+      </div>
+
+      <div id="jobListContainer" class="job-list">
+        <article id="jobCardProductDesigner" class="card job-card" data-job-id="product-designer">
+          <div class="company-icon">💼</div>
+          <div>
+            <div class="job-top">
+              <div><h2 class="job-title">Senior Product Designer</h2><p class="company-name">TechVision Inc.</p></div>
+              <button id="saveProductDesignerBtn" class="save-btn" type="button">♡</button>
+            </div>
+            <div class="job-meta"><span>📍 San Francisco, CA</span><span>💼 Full-time</span><span>💵 $120k - $160k</span><span>🕒 2 days ago</span></div>
+            <p class="job-description">We're looking for a Senior Product Designer to join our design team. You'll work on products that impact millions of users worldwide.</p>
+            <div class="tag-row"><span class="tag">Remote</span><span class="tag">Health Insurance</span><span class="tag">401k</span></div>
+            <div class="job-actions"><button id="viewProductDesignerBtn" class="secondary-btn" type="button">View Details ↗</button></div>
+          </div>
+        </article>
+
+        <article id="jobCardFullStack" class="card job-card" data-job-id="full-stack-developer">
+          <div class="company-icon">💻</div>
+          <div>
+            <div class="job-top">
+              <div><h2 class="job-title">Full Stack Developer</h2><p class="company-name">StartupXYZ</p></div>
+              <button id="saveFullStackBtn" class="save-btn" type="button">♡</button>
+            </div>
+            <div class="job-meta"><span>📍 New York, NY</span><span>💼 Full-time</span><span>💵 $100k - $140k</span><span>🕒 1 day ago</span></div>
+            <p class="job-description">Join our fast-growing startup as a Full Stack Developer. You'll build features from concept to production using JavaScript and Node.js.</p>
+            <div class="tag-row"><span class="tag">Hybrid</span><span class="tag">Equity</span><span class="tag">Flexible Hours</span></div>
+            <div class="job-actions"><button id="viewFullStackBtn" class="secondary-btn" type="button">View Details ↗</button></div>
+          </div>
+        </article>
+
+        <article id="jobCardDataScientist" class="card job-card" data-job-id="data-scientist">
+          <div class="company-icon">📊</div>
+          <div>
+            <div class="job-top">
+              <div><h2 class="job-title">Data Scientist</h2><p class="company-name">Analytics Corp</p></div>
+              <button id="saveDataScientistBtn" class="save-btn" type="button">♡</button>
+            </div>
+            <div class="job-meta"><span>📍 Austin, TX</span><span>💼 Full-time</span><span>💵 $110k - $150k</span><span>🕒 3 days ago</span></div>
+            <p class="job-description">Seeking a Data Scientist to develop ML models and drive data-driven decision making. Strong Python and statistics background required.</p>
+            <div class="tag-row"><span class="tag">Remote</span><span class="tag">Stock Options</span><span class="tag">Learning Budget</span></div>
+            <div class="job-actions"><button id="viewDataScientistBtn" class="secondary-btn" type="button">View Details ↗</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="right-panel">
+      <section class="card profile-card">
+        <div id="profileAvatar" class="profile-avatar">AJ</div>
+        <h3 id="profileName">Arjun</h3>
+        <p id="profileHeadline">Frontend Developer</p>
+      </section>
+
+      <section class="card stats-card">
+        <h3>Application Stats</h3>
+        <div class="stat-row"><span>Applied</span><strong id="appliedCount">12</strong></div>
+        <div class="stat-row"><span>Saved</span><strong id="savedCount">8</strong></div>
+        <div class="stat-row"><span>Interviews</span><strong id="interviewCount">3</strong></div>
+      </section>
+
+      <section class="card tips-card">
+        <h3>Frontend Note</h3>
+        <p>All functional elements have IDs. Backend can connect search, filters, applications, saved jobs, and profile data later.</p>
+      </section>
+    </aside>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

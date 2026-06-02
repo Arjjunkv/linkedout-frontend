@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedOut | Full Stack Developer</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/modal.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    body {
+      min-width: 1200px;
+      background: var(--page-bg);
+      color: var(--text-main);
+    }
+
+    .navbar {
+      height: 70px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .container {
+      width: 1200px;
+      margin: 30px auto;
+    }
+
+    .job-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 24px;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .job-left {
+      display: flex;
+      gap: 18px;
+    }
+
+    .company-icon {
+      width: 90px;
+      height: 90px;
+      border-radius: 18px;
+      background: var(--input-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+
+    .job-title {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .company-name {
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--text-muted);
+    }
+
+    .job-description {
+      margin-top: 24px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      font-size: 17px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .responsibility-list {
+      padding-left: 20px;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+
+<body class="light">
+
+  <header class="navbar">
+    <a id="logoLink" class="logo" href="dashboard.html">
+      LinkedOut
+    </a>
+
+    <div class="nav-right">
+      <button id="backDashboardBtn" class="secondary-btn" type="button">
+        ← Dashboard
+      </button>
+
+      <button id="themeToggleBtn" class="theme-toggle-btn" type="button">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="job-card">
+
+      <div class="job-header">
+
+        <div class="job-left">
+
+          <div id="companyIcon" class="company-icon">
+            💻
+          </div>
+
+          <div>
+
+            <h1 id="jobTitle" class="job-title">
+              Full Stack Developer
+            </h1>
+
+            <p id="companyName" class="company-name">
+              StartupXYZ
+            </p>
+
+            <div class="job-meta">
+              <span id="jobLocation">📍 New York, NY</span>
+              <span id="jobType">💼 Full Time</span>
+              <span id="jobSalary">💵 $100k - $140k</span>
+              <span id="jobPosted">🕒 1 day ago</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <button id="saveJobBtn" class="theme-toggle-btn" type="button">
+          ♡
+        </button>
+
+      </div>
+
+      <div class="button-row">
+
+        <button id="applyNowBtn" class="primary-btn" type="button">
+          Apply Now
+        </button>
+
+        <button id="copyJobBtn" class="secondary-btn" type="button">
+          Copy Link
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="job-card">
+
+      <h2 class="section-title">
+        Job Description
+      </h2>
+
+      <p id="jobDescription" class="job-description">
+        Join our fast-growing startup as a Full Stack Developer. You'll build features from concept to production using JavaScript, Node.js, Express, MongoDB, and modern frontend technologies.
+      </p>
+
+    </section>
+
+    <section class="job-card">
+
+      <h2 class="section-title">
+        Responsibilities
+      </h2>
+
+      <ul id="responsibilitiesList" class="responsibility-list">
+        <li>Develop frontend and backend features.</li>
+        <li>Build REST APIs using Node.js and Express.</li>
+        <li>Integrate MongoDB databases using Mongoose.</li>
+        <li>Create responsive and interactive UI components.</li>
+        <li>Collaborate with designers and backend developers.</li>
+      </ul>
+
+    </section>
+
+  </main>
+
+  <div id="applyModal" class="modal-overlay">
+    <div class="modal-box">
+      <button id="closeApplyModalBtn" class="modal-close-btn" type="button">×</button>
+
+      <h2>Apply for this job</h2>
+      <p class="modal-subtitle">Submit your details. Backend will connect later.</p>
+
+      <form id="applyForm">
+        <input id="applicantNameInput" type="text" placeholder="Full name" required>
+        <input id="applicantEmailInput" type="email" placeholder="Email address" required>
+        <input id="resumeInput" type="file">
+        <textarea id="coverLetterInput" placeholder="Short message"></textarea>
+
+        <button id="submitApplicationBtn" class="primary-btn" type="submit">
+          Submit Application
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+
+  <script>
+    const backDashboardBtn = document.getElementById("backDashboardBtn");
+    const saveJobBtn = document.getElementById("saveJobBtn");
+    const copyJobBtn = document.getElementById("copyJobBtn");
+
+    backDashboardBtn.addEventListener("click", () => {
+      window.location.href = "dashboard.html";
+    });
+
+    saveJobBtn.addEventListener("click", () => {
+      saveJobBtn.classList.toggle("saved");
+      saveJobBtn.textContent = saveJobBtn.classList.contains("saved") ? "♥" : "♡";
+
+      // BACKEND TODO:
+      // save job API here later
+    });
+
+    copyJobBtn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(window.location.href);
+      alert("Job link copied");
+    });
+  </script>
+
+  <script src="js/modal.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedOut | Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #16452a;
+      --primary-bright: #06c755;
+      --page-bg: #ffffff;
+      --text-main: #18191c;
+      --text-muted: #5e6670;
+      --text-placeholder: #767f8c;
+      --border: #e4e5e8;
+      --input-bg: #ffffff;
+    }
+
+    body {
+      min-width: 1200px;
+      min-height: 100vh;
+      background: var(--page-bg);
+      color: var(--text-main);
+      font-family: "Inter", Arial, sans-serif;
+    }
+
+    .login-page {
+      width: 100%;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 48% 52%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      padding-left: 300px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--primary);
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 40px;
+    }
+
+    .form-side {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 80px 80px;
+    }
+
+    .login-card {
+      width: 536px;
+    }
+
+    .login-heading {
+      margin-bottom: 32px;
+    }
+
+    .login-heading h1 {
+      margin-bottom: 16px;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 40px;
+    }
+
+    .signup-text {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .signup-text a {
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--input-bg);
+      color: var(--text-main);
+      padding: 12px 18px;
+      font: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .form-input::placeholder {
+      color: var(--text-placeholder);
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+    }
+
+    .password-input {
+      padding-right: 54px;
+    }
+
+    .icon-button {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      color: var(--text-main);
+    }
+
+    .form-options {
+      width: 100%;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-placeholder);
+      cursor: pointer;
+    }
+
+    .remember-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .primary-button {
+      width: 100%;
+      height: 56px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      text-transform: capitalize;
+    }
+
+    .primary-button:hover {
+      filter: brightness(1.08);
+    }
+
+    .divider-text {
+      margin: 16px 0;
+      color: var(--text-placeholder);
+      text-align: center;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .social-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .social-button {
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #ffffff;
+      color: #474c54;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .social-icon {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+    }
+
+    .visual-side {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 120px 150px;
+      background: linear-gradient(
+        180deg,
+        rgba(22, 69, 42, 0.95) 0%,
+        rgba(34, 197, 94, 0.9) 100%
+      );
+    }
+
+    .visual-content {
+      width: 560px;
+      color: #ffffff;
+    }
+
+    .visual-content h2 {
+      margin-bottom: 50px;
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 48px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .stat-icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-icon-box svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .stat-number {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 32px;
+    }
+
+    .stat-label {
+      opacity: 0.7;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    @media (max-width: 1400px) {
+      .navbar {
+        padding-left: 120px;
+      }
+
+      .visual-side {
+        padding-left: 80px;
+        padding-right: 80px;
+      }
+    }
+  </style>
+</head>
+<body class="light">
+  <main class="login-page">
+    <header class="navbar">
+      <a id="logoLink" class="logo" href="dashboard.html" aria-label="LinkedOut home">
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M5 20H35" stroke="currentColor" stroke-width="2.5" />
+          <path d="M5 12H35V34H5V12Z" stroke="currentColor" stroke-width="2.5" />
+          <path d="M14 12V7H26V12" stroke="currentColor" stroke-width="2.5" />
+        </svg>
+        <span class="logo-text">LinkedOut</span>
+      </a>
+      <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Switch theme">🌙</button>
+    </header>
+
+    <section class="form-side" aria-label="Sign in form section">
+      <div class="login-card">
+        <div class="login-heading">
+          <h1>Sign in</h1>
+          <p class="signup-text">
+            Don’t have account
+            <a id="createAccountLink" href="#">Create Account</a>
+          </p>
+        </div>
+
+        <form id="loginForm" autocomplete="on">
+          <div class="form-group">
+            <input id="emailInput" class="form-input" type="email" name="email" placeholder="Email address" required />
+          </div>
+
+          <div class="form-group input-wrapper">
+            <input id="passwordInput" class="form-input password-input" type="password" name="password" placeholder="Password" required />
+            <button id="passwordToggleBtn" class="icon-button password-toggle" type="button" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" stroke="currentColor" stroke-width="1.5" />
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-label" for="rememberCheckbox">
+              <input id="rememberCheckbox" type="checkbox" name="remember" />
+              Remember Me
+            </label>
+            <a id="forgotPasswordLink" class="forgot-link" href="#">Forget password</a>
+          </div>
+
+          <button id="signInBtn" class="primary-button" type="submit">
+            <span>Sign in</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p class="divider-text">or</p>
+
+        <div class="social-buttons">
+          <button id="facebookSignInBtn" class="social-button" type="button">
+            <svg class="social-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 3H10.8C9.2 3 8.5 4 8.5 5.3V7H6V10H8.5V17H11.6V10H14L14.5 7H11.6V5.8C11.6 5.1 11.9 4.8 12.7 4.8H14.5V3H12.5Z" fill="#16452A" />
+            </svg>
+            Sign in with Facebook
+          </button>
+
+          <button id="googleSignInBtn" class="social-button" type="button">
+            <svg class="social-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M19.6 10.23c0-.72-.06-1.25-.19-1.8H10v3.27h5.52c-.11.81-.71 2.03-2.04 2.85l-.02.11 2.96 2.27.2.02c1.85-1.69 2.98-4.18 2.98-6.72Z" fill="#518EF8" />
+              <path d="M10 20c2.65 0 4.88-.86 6.5-2.35l-3.1-2.4c-.83.57-1.94.97-3.4.97-2.6 0-4.8-1.69-5.59-4.03l-.12.01-3.07 2.36-.04.11C2.79 17.81 6.13 20 10 20Z" fill="#28B446" />
+              <path d="M4.41 12.19A6.12 6.12 0 0 1 4.08 10c0-.76.12-1.5.32-2.19l-.01-.14-3.1-2.39-.1.05A9.9 9.9 0 0 0 .1 10c0 1.68.41 3.27 1.12 4.67l3.19-2.48Z" fill="#FBBB00" />
+              <path d="M10 3.78c1.84 0 3.08.79 3.79 1.45l2.77-2.68C14.86.99 12.65 0 10 0 6.13 0 2.79 2.19 1.19 5.33l3.2 2.48C5.2 5.47 7.4 3.78 10 3.78Z" fill="#F14336" />
+            </svg>
+            Sign in with Google
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="visual-side" aria-label="Job platform statistics">
+      <div class="visual-content">
+        <h2>Over 1,75,324 candidates waiting for good employees.</h2>
+
+        <div class="stats-row">
+          <article class="stat-card">
+            <div class="stat-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M4 11H28V27H4V11Z" stroke="white" stroke-width="1.5" />
+                <path d="M11 11V7H21V11" stroke="white" stroke-width="1.5" />
+                <path d="M4 17H28" stroke="white" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div>
+              <p class="stat-number">1,75,324</p>
+              <p class="stat-label">Live Job</p>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M5 27V5H18V27" stroke="white" stroke-width="1.5" />
+                <path d="M18 13H27V27" stroke="white" stroke-width="1.5" />
+                <path d="M9 10H14M9 15H14M9 20H14" stroke="white" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div>
+              <p class="stat-number">97,354</p>
+              <p class="stat-label">Companies</p>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M4 11H28V27H4V11Z" stroke="white" stroke-width="1.5" />
+                <path d="M11 11V7H21V11" stroke="white" stroke-width="1.5" />
+                <path d="M4 17H28" stroke="white" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div>
+              <p class="stat-number">7,532</p>
+              <p class="stat-label">New Jobs</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

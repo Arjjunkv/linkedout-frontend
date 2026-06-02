@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedOut | Senior Product Designer</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/modal.css">
+
+  <style>
+    body {
+      min-width: 1200px;
+      background: var(--page-bg);
+      color: var(--text-main);
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    .navbar {
+      height: 70px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .container {
+      width: 1200px;
+      margin: 30px auto;
+    }
+
+    .job-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 24px;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .job-left {
+      display: flex;
+      gap: 18px;
+    }
+
+    .company-icon {
+      width: 90px;
+      height: 90px;
+      border-radius: 18px;
+      background: var(--input-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+
+    .job-title {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .company-name {
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--text-muted);
+    }
+
+    .job-description {
+      margin-top: 24px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      font-size: 17px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .responsibility-list {
+      padding-left: 20px;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+
+<body class="light">
+
+  <header class="navbar">
+    <a class="logo" href="dashboard.html">LinkedOut</a>
+
+    <div>
+      <button id="backDashboardBtn" class="secondary-btn" type="button">
+        ← Dashboard
+      </button>
+
+      <button id="themeToggleBtn" class="theme-toggle-btn" type="button">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="job-card">
+
+      <div class="job-header">
+
+        <div class="job-left">
+
+          <div class="company-icon">
+            💼
+          </div>
+
+          <div>
+            <h1 class="job-title">
+              Senior Product Designer
+            </h1>
+
+            <p class="company-name">
+              TechVision Inc.
+            </p>
+
+            <div class="job-meta">
+              <span>📍 San Francisco, CA</span>
+              <span>💼 Full Time</span>
+              <span>💵 $120k - $160k</span>
+              <span>🕒 2 days ago</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="saveJobBtn" class="theme-toggle-btn" type="button">
+          ♡
+        </button>
+
+      </div>
+
+      <div class="button-row">
+        <button id="applyNowBtn" class="primary-btn" type="button">
+          Apply Now
+        </button>
+
+        <button id="copyJobBtn" class="secondary-btn" type="button">
+          Copy Link
+        </button>
+      </div>
+
+    </section>
+
+    <section class="job-card">
+      <h2 class="section-title">Job Description</h2>
+
+      <p class="job-description">
+        We're looking for a Senior Product Designer to join our design team. You'll work on products that impact millions of users worldwide.
+      </p>
+    </section>
+
+    <section class="job-card">
+      <h2 class="section-title">Responsibilities</h2>
+
+      <ul class="responsibility-list">
+        <li>Create wireframes and UI designs.</li>
+        <li>Collaborate with frontend developers.</li>
+        <li>Improve user experience across products.</li>
+        <li>Work closely with product managers.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <div id="applyModal" class="modal-overlay">
+    <div class="modal-box">
+      <button id="closeApplyModalBtn" class="modal-close-btn" type="button">×</button>
+
+      <h2>Apply for this job</h2>
+      <p class="modal-subtitle">Submit your details. Backend will connect later.</p>
+
+      <form id="applyForm">
+        <input id="applicantNameInput" type="text" placeholder="Full name" required>
+        <input id="applicantEmailInput" type="email" placeholder="Email address" required>
+        <input id="resumeInput" type="file">
+        <textarea id="coverLetterInput" placeholder="Short message"></textarea>
+
+        <button id="submitApplicationBtn" class="primary-btn" type="submit">
+          Submit Application
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/modal.js"></script>
+
+  <script>
+    const backDashboardBtn = document.getElementById("backDashboardBtn");
+    const saveJobBtn = document.getElementById("saveJobBtn");
+    const copyJobBtn = document.getElementById("copyJobBtn");
+
+    backDashboardBtn.addEventListener("click", () => {
+      window.location.href = "dashboard.html";
+    });
+
+    saveJobBtn.addEventListener("click", () => {
+      saveJobBtn.classList.toggle("saved");
+      saveJobBtn.textContent = saveJobBtn.classList.contains("saved") ? "♥" : "♡";
+    });
+
+    copyJobBtn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(window.location.href);
+      alert("Job link copied");
+    });
+  </script>
+
+</body>
+</html>
